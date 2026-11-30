@@ -435,7 +435,34 @@
   text-underline-offset: 3px;
 }
 
+/* Hero load-in: the photo settles and the text rises in, once, on page load */
+.hero-background img {
+  animation: hero-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-text > * {
+  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+.hero-text > :nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes hero-settle {
+  from { transform: scale(1.06); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-background img,
+  .hero-text > * {
+    animation: none;
+  }
+
   .hero-btn {
     transition: none;
   }
@@ -453,6 +480,13 @@
     min-height: 0;
     align-items: flex-end;
     padding: 5rem 0 2rem;
+  }
+
+  /* The landscape photo is cropped to a tall phone screen, which leaves
+     mostly grey sky on top: zoom in toward the tree line instead. */
+  .hero-background img {
+    transform-origin: 50% 80%;
+    scale: 1.45;
   }
 
   .hero-eyebrow {

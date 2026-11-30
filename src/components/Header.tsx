@@ -38,7 +38,7 @@ const Header = () => {
             <li><Link to="/#location" onClick={close}>Things to do</Link></li>
             <li><NavLink to="/info" onClick={close}>Info & FAQ</NavLink></li>
             <li><Link to="/#contact" onClick={close}>Contact</Link></li>
-            <li className="book-item"><NavLink to="/book" className="book-now-btn" onClick={close}>Book Now</NavLink></li>
+            <li className="book-item"><NavLink to="/book" className="book-now-btn" onClick={close}>Book your stay</NavLink></li>
           </ul>
         </nav>
         <button

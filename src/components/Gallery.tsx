@@ -83,7 +83,6 @@ const Gallery = () => {
             <button onClick={() => setOpen(cur)} aria-label={`Enlarge: ${p.alt}`}>
               <img src={p.src} srcSet={p.srcSet || undefined} sizes="(max-width: 700px) 90vw, 620px" alt={p.alt} />
             </button>
-            <figcaption>{p.alt}</figcaption>
           </figure>
           {n > 1 && <button className="pola-arrow" onClick={() => go(1)} aria-label="Next photo">→</button>}
         </div>
