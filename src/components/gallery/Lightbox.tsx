@@ -42,7 +42,6 @@ const Lightbox = ({ photos, index, onChange }: Props) => {
       <figure onClick={(e) => e.stopPropagation()}>
         <img src={p.src} alt={p.alt} />
         <figcaption>
-          <span>{p.alt}</span>
           <span className="lightbox-count">{index + 1} / {n}</span>
         </figcaption>
       </figure>

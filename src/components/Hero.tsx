@@ -16,7 +16,7 @@ const Hero = () => {
             <h1>{site.tagline}</h1>
             <p>RV and tent sites on 10 acres of maple forest</p>
             <div className="hero-buttons">
-              <Link to="/book" className="hero-btn primary">Check availability</Link>
+              <Link to="/book" className="hero-btn primary">Book your stay</Link>
               <a href="#sites" className="hero-btn secondary">See the sites</a>
             </div>
             {/* "Verified" line: Hipcamp host award, links down to the reviews */}

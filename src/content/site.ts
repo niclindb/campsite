@@ -83,9 +83,9 @@ export const contact = {
 export const about = {
   heading: 'Our home in the maple woods',
   paragraphs: [
-    'Stay on our quiet property near woods, river and trails. Our home is on the property with a shared driveway, but there\u2019s still plenty of privacy, peace and quiet. Adventure awaits!',
-    'We built our home here in 2019 and are continually making improvements to the land. We tap our trees for maple syrup in the spring (you\u2019ll drive by our "sugar shack" on the way in) and raise chickens in our very nice coop. No roosters to wake you!',
-    'Come and enjoy some peace and quiet at our Northern Oasis!',
+    'Camp on 10 acres of maple forest near woods, river and trails. We live on the land and share the driveway with you, but the sites sit back in the trees, with room to spread out.',
+    'We built our home here in 2019 and keep improving the land every year. We tap our maples for syrup each spring (you\u2019ll drive past our "sugar shack" on the way in) and raise chickens in our coop. No roosters to wake you.',
+    'Come find your spot at Northern Oasis, 7 miles from Marquette.',
   ],
   // Handwritten note on the photo collage.
   collageNote: 'Open all year',
@@ -101,7 +101,7 @@ export const about = {
 export const location = {
   eyebrow: 'Location & things to do',
   heading: 'Where we are',
-  intro: 'A quiet forest between Marquette and Negaunee, close to town but far from the noise. About 4 miles off US 41 in Michigan\u2019s Upper Peninsula.',
+  intro: 'A maple forest between Marquette and Negaunee, close to town but away from the traffic. About 4 miles off US 41 in Michigan\u2019s Upper Peninsula.',
   thingsToDoHeading: 'Things to do nearby',
 }
 
@@ -327,8 +327,8 @@ export const faqGroups: FaqGroup[] = [
   },
 ]
 
-// Captions for the photos in src/assets/gallery, keyed by file name.
-// They are written under each photo and read by screen readers.
+// Descriptions of the photos in src/assets/gallery, keyed by file name.
+// Read by screen readers (alt text); not shown on the page.
 // Photos without a caption get a generic description.
 export const galleryCaptions: Record<string, string> = {
   '01-evening-fire.webp': 'Evening fire at camp',
@@ -354,12 +354,16 @@ export const galleryCaptions: Record<string, string> = {
   '21-tire-swing.webp': 'Tire swing',
 }
 
+// Gallery photos already shown elsewhere on the home page, left out of
+// the gallery so visitors don't see the same picture twice.
+export const galleryHidden = ['02-misty-morning.webp', '03-fall-coffee.webp', '20-winter.webp']
+
 // The "page not found" page, shown for any web address that doesn't exist.
 export const notFoundPage = {
   title: 'This trail doesn’t go anywhere',
   text: 'Looks like you wandered off the map. The page you were looking for has moved or never existed. Let’s get you back to camp.',
   homeLabel: 'Back to camp',
-  bookLabel: 'Check availability',
+  bookLabel: 'Book your stay',
   moreTitle: 'Other places to go',
   hereLabel: 'You are here (somewhere)',
   moreLinks: [
