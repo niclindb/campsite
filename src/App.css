@@ -476,16 +476,17 @@
 @media (max-width: 640px) {
 
   /* Fit the whole hero on one phone screen: trim sky above the text */
-  .hero,
-  .site-header.is-home~main .hero {
+  .hero {
     min-height: 0;
     align-items: flex-end;
-    padding: 9rem 0 2.5rem;
+    padding: 5rem 0 2rem;
   }
 
-  /* Show the tree line and lake behind the text, not the grey sky */
+  /* The landscape photo is cropped to a tall phone screen, which leaves
+     mostly grey sky on top: zoom in toward the tree line instead. */
   .hero-background img {
-    object-position: 50% 62%;
+    transform-origin: 50% 80%;
+    scale: 1.45;
   }
 
   .hero-eyebrow {
