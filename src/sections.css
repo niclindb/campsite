@@ -975,9 +975,10 @@ section[id] {
 }
 
 @media (max-width: 560px) {
-  /* Phones: more breathing room above and below the postcard. */
-  .contact {
-    padding: 5.5rem 0 5rem;
+  /* Phones: more room inside the postcard, above "Get in touch" and below the button. */
+  .contact .contact-postcard {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
   }
 
   .contact h2 {
