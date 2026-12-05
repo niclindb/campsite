@@ -975,6 +975,11 @@ section[id] {
 }
 
 @media (max-width: 560px) {
+  /* Phones: more breathing room above and below the postcard. */
+  .contact {
+    padding: 5.5rem 0 5rem;
+  }
+
   .contact h2 {
     font-size: 1.9rem;
   }
