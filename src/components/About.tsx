@@ -18,7 +18,7 @@ const About = () => {
           ))}
           <p className="about-signoff">
             <span className="about-signoff-name">{site.hosts}</span>
-            <span className="about-signoff-role">Your hosts · {site.rating.badges[0]} on Hipcamp</span>
+            <span className="about-signoff-role">Your hosts</span>
           </p>
         </div>
         <div className="about-collage">

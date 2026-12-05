@@ -237,7 +237,7 @@ export const bookPage = {
     errorText: 'We couldn\u2019t start your payment. Please try again, or book on Hipcamp instead.',
     checking: 'Checking availability\u2026',
     checkFailed: 'We couldn\u2019t check availability just now. You can still try to book.',
-    datesFree: 'Good news: your dates are free.',
+    datesFree: 'Good news: your dates are available.',
     fullOn: 'We\u2019re full on',
     tryOther: 'Please try other dates.',
     fewerSites: 'Try fewer sites or other dates.',
