@@ -317,3 +317,60 @@
 }
 .bk-needed button:hover { color: #eabaac; }
 .bk-needed button:focus-visible { outline: 2px solid #eabaac; outline-offset: 2px; }
+
+/* ---------- Dates: progress and good news under the field ---------- */
+.bk-dates-status { display: block; font-size: 0.88rem; font-weight: 600; color: var(--accent-color); }
+.bk-dates-status:empty { display: none; }
+.bk-dates-status.is-busy { color: rgba(2, 13, 34, 0.72); font-weight: 500; }
+
+/* Calendar: nights already full (instant booking) */
+.bk-cal-day.is-full:disabled { color: rgba(2, 13, 34, 0.45); text-decoration-color: var(--secondary-color); text-decoration-thickness: 1.5px; }
+.bk-cal-full-hint { margin: 0.6rem 0 0; font-size: 0.85rem; color: rgba(2, 13, 34, 0.72); }
+
+/* ---------- Gear and extras: one fold, open on wide screens ---------- */
+.bk-addons > summary {
+  display: flex; align-items: center; gap: 1rem; cursor: pointer; list-style: none;
+  padding: 0.9rem 1rem; border-radius: 12px; border: 1.5px solid rgba(2, 13, 34, 0.18); background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.bk-addons > summary::-webkit-details-marker { display: none; }
+.bk-addons > summary:hover { border-color: var(--secondary-color); }
+.bk-addons > summary:focus-visible { outline: none; border-color: var(--secondary-color); box-shadow: 0 0 0 3px rgba(190, 52, 0, 0.15); }
+.bk-addons-text { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+.bk-addons-title { font: 700 1.2rem 'League Spartan', sans-serif; color: var(--primary-color); }
+.bk-addons-title .bk-optional { font-family: 'Cabin', sans-serif; font-size: 0.85rem; opacity: 0.75; }
+.bk-addons-picked { font-size: 0.88rem; color: rgba(2, 13, 34, 0.72); line-height: 1.4; }
+.bk-addons-picked.has-picks { color: var(--secondary-color); font-weight: 600; }
+.bk-addons-chevron { flex: none; color: var(--secondary-color); transition: transform 0.25s ease; }
+.bk-addons[open] .bk-addons-chevron { transform: rotate(180deg); }
+.bk-addons[open] > summary { margin-bottom: 1.5rem; }
+.bk-subgroup { border: none; margin: 0; padding: 0; min-width: 0; }
+.bk-subgroup + .bk-subgroup { margin-top: 1.75rem; }
+.bk-group .bk-subgroup legend { font-size: 1.05rem; margin-bottom: 0.75rem; }
+@media (prefers-reduced-motion: reduce) { .bk-addons-chevron { transition: none; } }
+
+/* ---------- Reassurance under the pay button ---------- */
+.bk-reassure { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; font-size: 0.9rem; font-weight: 600; }
+.bk-reassure li { display: flex; gap: 0.55rem; align-items: flex-start; }
+.bk-reassure svg { flex: none; margin-top: 0.1rem; color: #eabaac; }
+
+/* ---------- Phones: the total in a bar along the bottom of the screen ---------- */
+.bk-bar { display: none; }
+@media (max-width: 900px) {
+  .bk-side { scroll-margin-top: 84px; }
+  .bk-bar {
+    position: fixed; z-index: 15; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.7rem clamp(1rem, 4vw, 2rem) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--primary-color); color: #fdf8f3;
+    box-shadow: 0 -10px 30px rgba(2, 13, 34, 0.22);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.3s;
+  }
+  .bk-bar.is-hidden { transform: translateY(110%); visibility: hidden; }
+  .bk-bar-text { margin: 0; display: grid; gap: 0.05rem; min-width: 0; }
+  .bk-bar-text span { font-size: 0.85rem; color: #f2c6b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bk-bar-text strong { font: 700 1.35rem 'League Spartan', sans-serif; color: #fdf8f3; }
+  .bk-bar-btn { flex: none; min-width: 0; padding: 0.75rem 1.2rem; font-size: 0.95rem; font-family: inherit; cursor: pointer; }
+  .bk-bar .hero-btn.bk-bar-btn:hover { color: #f2c6b8; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .bk-bar { transition: none; } }

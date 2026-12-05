@@ -189,6 +189,9 @@ export const bookPage = {
   rentalLabel: 'Rental',
   addOnsTitle: 'Extras',
   addOnsNote: 'One-time fees for your stay.',
+  // The fold that holds Gear to rent and Extras (closed on phones until opened).
+  addOnsToggle: 'Add gear and extras',
+  addOnsToggleHint: 'Tree tent, canoes and kayaks, electric hookup, firewood, fresh eggs',
   datesLabel: 'Your dates',
   datesPlaceholder: 'Add dates',
   pickDatesError: 'Please pick your arrival and departure dates.',
@@ -196,6 +199,8 @@ export const bookPage = {
   pickDepart: 'Now pick your departure day',
   clearDates: 'Clear dates',
   doneDates: 'Done',
+  // Under the calendar when some nights in view are already taken.
+  fullNightsHint: 'Crossed-out nights are already full.',
   detailsTitle: 'Your details',
   notePlaceholder: 'Your rig and its length, arrival time, anything we should know',
   summaryTitle: 'Summary',
@@ -214,6 +219,14 @@ export const bookPage = {
     { title: 'Pay and pack', detail: 'Pay with the link we send, and get exact directions to camp.' },
   ],
   beforeTitle: 'Before you book',
+  // Short reassurance under the pay button.
+  reassure: [
+    { icon: 'shield', text: `${site.cancellation}` },
+    { icon: 'home', text: 'Joy and Brian live here and meet you when you arrive' },
+  ] as { icon: IconName; text: string }[],
+  // The bar along the bottom of a phone screen once dates are picked.
+  barButton: 'Review and pay',
+  barButtonRequest: 'Review and request',
   // Used instead of the request wording above once instant booking is on.
   instant: {
     title: 'Book direct with us',
@@ -224,13 +237,14 @@ export const bookPage = {
     errorText: 'We couldn\u2019t start your payment. Please try again, or book on Hipcamp instead.',
     checking: 'Checking availability\u2026',
     checkFailed: 'We couldn\u2019t check availability just now. You can still try to book.',
+    datesFree: 'Good news: your dates are free.',
     fullOn: 'We\u2019re full on',
     tryOther: 'Please try other dates.',
     fewerSites: 'Try fewer sites or other dates.',
     hookupsGone: 'Both hookups are taken on one of these nights.',
     rentalGone: 'Already rented on one of these nights.',
     itemsGone: 'Some of your extras are already rented on one of these nights.',
-    cancelledNote: 'Your payment was cancelled, so nothing was charged and your sites were released.',
+    cancelledNote: 'Your payment was cancelled, so nothing was charged and your sites were released. Your choices are still filled in below.',
     steps: [
       { title: 'Pick your stay', detail: 'Choose your dates, sites and extras.' },
       { title: 'Pay securely', detail: 'Pay in full by card on Stripe. It takes a minute.' },

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import { formatDay } from '../content/booking'
 import { site } from '../content/site'
+import { clearForm } from '../components/booking/saved'
 
 type Booking = {
   status: string
@@ -32,6 +33,8 @@ const BookConfirmedPage = () => {
       setState({ kind: 'missing' })
       return
     }
+    // Paid: the booking form doesn't need to remember this stay any more.
+    clearForm()
     let tries = 0
     let timer: ReturnType<typeof setTimeout>
     const check = () =>

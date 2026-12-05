@@ -5,6 +5,7 @@ import { addMonths, formatDay, hookupsIn, maxFor, pickedAddOns, pickedLabel, quo
 import Icon from '../Icon'
 import { instantBooking } from './instant'
 import DateRangePicker from './DateRangePicker'
+import { clearForm, loadForm, saveForm } from './saved'
 
 // Booking requests are emailed to the hosts through Formspree.
 const formId = import.meta.env.VITE_BOOKING_FORMSPREE_ID || bookPage.formspreeId
@@ -35,6 +36,10 @@ const Stepper = ({ label, value, min, max, onChange }: StepperProps) => (
 // e.g. "$84" or "$89.04"
 const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+// e.g. "Jun 12"
+const shortDay = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Details = { name: string; email: string; phone: string; note: string }
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -71,6 +76,40 @@ const BookingForm = () => {
   // Today's date is only known in the browser (the page is pre-rendered).
   const [today, setToday] = useState('')
   useEffect(() => setToday(todayIso()), [])
+  const addOnsRef = useRef<HTMLDetailsElement>(null)
+  const sideRef = useRef<HTMLDivElement>(null)
+  const ctaRef = useRef<HTMLButtonElement>(null)
+
+  // Bring back what the guest already chose in this tab (after Stripe's back
+  // button, a refresh or an app switch). Gear and extras start open on wide
+  // screens, or whenever some are already picked.
+  const [restored, setRestored] = useState(false)
+  useEffect(() => {
+    const saved = loadForm()
+    if (saved) {
+      setStay(saved.stay)
+      setDetails(saved.details)
+      setAgreed(saved.agreed)
+    }
+    const picked = !!saved && Object.keys(saved.stay.extras).length > 0
+    if (addOnsRef.current && (picked || window.matchMedia('(min-width: 901px)').matches)) addOnsRef.current.open = true
+    setRestored(true)
+  }, [])
+  useEffect(() => {
+    if (restored && status !== 'sent') saveForm({ stay, details, agreed })
+  }, [restored, stay, details, agreed, status])
+
+  // On phones the summary sits below the whole form, so a bar along the bottom
+  // of the screen carries the total until the summary itself comes into view.
+  const [summarySeen, setSummarySeen] = useState(true)
+  const isSent = status === 'sent'
+  useEffect(() => {
+    const el = sideRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setSummarySeen(e.isIntersecting || e.boundingClientRect.top < 0))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [isSent])
 
   // Back from an unpaid Stripe page: release the held sites.
   useEffect(() => {
@@ -84,6 +123,7 @@ const BookingForm = () => {
   }, [])
   useEffect(() => {
     if (status !== 'sent') return
+    clearForm()
     // Bring the thank-you into view (below the sticky header) and focus it.
     document.getElementById('book')?.scrollIntoView({ block: 'start' })
     successRef.current?.focus({ preventScroll: true })
@@ -114,6 +154,18 @@ const BookingForm = () => {
       : !stay.arrive || !stay.depart
         ? submitted ? bookPage.pickDatesError : undefined
         : fullMessage || undefined
+
+  // Progress and good news under the dates field.
+  const datesStatus =
+    avail.state === 'loading'
+      ? { text: bookPage.instant.checking, busy: true }
+      : ready && ready.sitesFree >= stay.sites && !itemsShort
+        ? {
+            text: ready.sitesFree < site.siteCount && ready.sitesFree <= 2
+              ? `${bookPage.instant.datesFree} Only ${plural(ready.sitesFree, 'site')} left.`
+              : bookPage.instant.datesFree,
+          }
+        : undefined
 
   // Live availability for the chosen dates.
   const { arrive, depart } = stay
@@ -167,8 +219,10 @@ const BookingForm = () => {
   const jumpTo = (target: string) => {
     const el = document.querySelector<HTMLElement>(`.bk-form ${target}`)
     if (!el) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+    // Gear and extras may be folded away.
+    const fold = el.closest('details')
+    if (fold && !fold.open) fold.open = true
+    el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' })
     const focusable = el.matches('button, input, textarea') ? el : el.querySelector<HTMLElement>('button, input')
     focusable?.focus({ preventScroll: true })
     if (target === '[name="agreeTerms"]') {
@@ -252,7 +306,14 @@ const BookingForm = () => {
     }
   }
 
+  // The phone bar's button: bring the summary and pay button into view.
+  const toSummary = () => {
+    sideRef.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' })
+    ctaRef.current?.focus({ preventScroll: true })
+  }
+
   const reset = () => {
+    clearForm()
     setStay(emptyStay)
     setDetails(emptyDetails)
     setAgreed(false)
@@ -341,6 +402,8 @@ const BookingForm = () => {
               latest={latest}
               onChange={(arrive, depart) => update({ arrive, depart })}
               error={datesError}
+              status={datesStatus}
+              sites={instantBooking ? stay.sites : undefined}
             />
             <Stepper label="Sites" value={stay.sites} min={1} max={maxSites} onChange={onSites} />
             <Stepper label="Guests" value={stay.guests} min={1} max={maxGuests} onChange={(guests) => update({ guests })} />
@@ -348,17 +411,35 @@ const BookingForm = () => {
           <p className="bk-help">{bookPage.sitesHelp}</p>
         </fieldset>
 
-        <fieldset className="bk-group">
-          <legend>{bookPage.rentalsTitle}</legend>
-          <p className="bk-help">{bookPage.rentalsNote}</p>
-          <div className="bk-extras">{addOns.filter((a) => a.kind === 'rental').map(extraRow)}</div>
-        </fieldset>
+        <details className="bk-group bk-addons" ref={addOnsRef}>
+          <summary>
+            <span className="bk-addons-text">
+              <span className="bk-addons-title">
+                {bookPage.addOnsToggle} <span className="bk-optional">(optional)</span>
+              </span>
+              <span className={`bk-addons-picked${extras.length ? ' has-picks' : ''}`}>
+                {extras.length
+                  ? `${extras.map((p) => pickedLabel(p.addOn.name, p.qty)).join(', ')} · ${money(extras.reduce((sum, p) => sum + p.addOn.price * p.qty, 0))}`
+                  : bookPage.addOnsToggleHint}
+              </span>
+            </span>
+            <svg className="bk-addons-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
 
-        <fieldset className="bk-group">
-          <legend>{bookPage.addOnsTitle}</legend>
-          <p className="bk-help">{bookPage.addOnsNote}</p>
-          <div className="bk-extras">{addOns.filter((a) => a.kind !== 'rental').map(extraRow)}</div>
-        </fieldset>
+          <fieldset className="bk-subgroup">
+            <legend>{bookPage.rentalsTitle}</legend>
+            <p className="bk-help">{bookPage.rentalsNote}</p>
+            <div className="bk-extras">{addOns.filter((a) => a.kind === 'rental').map(extraRow)}</div>
+          </fieldset>
+
+          <fieldset className="bk-subgroup">
+            <legend>{bookPage.addOnsTitle}</legend>
+            <p className="bk-help">{bookPage.addOnsNote}</p>
+            <div className="bk-extras">{addOns.filter((a) => a.kind !== 'rental').map(extraRow)}</div>
+          </fieldset>
+        </details>
 
         <fieldset className="bk-group">
           <legend>{bookPage.detailsTitle}</legend>
@@ -390,7 +471,7 @@ const BookingForm = () => {
         </fieldset>
       </div>
 
-      <div className="bk-side" aria-live="polite">
+      <div className="bk-side" aria-live="polite" ref={sideRef}>
         <h2>{bookPage.summaryTitle}</h2>
         {quote.ok ? (
           <>
@@ -488,7 +569,7 @@ const BookingForm = () => {
         </div>
 
         {/* Never disabled: a click shows what's still needed instead. */}
-        <button type="submit" className="hero-btn primary bk-cta" disabled={status === 'sending'}>
+        <button type="submit" className="hero-btn primary bk-cta" disabled={status === 'sending'} ref={ctaRef}>
           {status === 'sending'
             ? instantBooking ? bookPage.instant.sendingLabel : bookPage.sendingLabel
             : instantBooking
@@ -507,8 +588,31 @@ const BookingForm = () => {
             </ul>
           </div>
         )}
+        <ul className="bk-reassure">
+          {bookPage.reassure.map((r) => (
+            <li key={r.text}>
+              <Icon name={r.icon} size={18} />
+              {r.text}
+            </li>
+          ))}
+        </ul>
         <p className="bk-handoff">{instantBooking ? bookPage.instant.payNote : bookPage.payNote}</p>
       </div>
+
+      {/* Phones only (hidden by CSS on wide screens): the total, always in reach. */}
+      {quote.ok && (
+        <div className={`bk-bar${summarySeen ? ' is-hidden' : ''}`} aria-hidden={summarySeen || undefined}>
+          <p className="bk-bar-text">
+            <span>
+              {shortDay(stay.arrive)} &rarr; {shortDay(stay.depart)} &middot; {plural(quote.nights, 'night')}
+            </span>
+            <strong>{money(quote.total)}</strong>
+          </p>
+          <button type="button" className="hero-btn primary bk-bar-btn" tabIndex={summarySeen ? -1 : undefined} onClick={toSummary}>
+            {instantBooking ? bookPage.barButton : bookPage.barButtonRequest}
+          </button>
+        </div>
+      )}
     </form>
   )
 }
