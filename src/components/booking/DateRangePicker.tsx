@@ -14,7 +14,14 @@ type Props = {
   onChange: (arrive: string, depart: string) => void
   // A problem with the dates (missing, not allowed, or full), shown under the field.
   error?: string
+  // Good news or progress about the chosen dates ("Checking…", "free"), when there's no error.
+  status?: { text: string; busy?: boolean }
+  // Instant booking: mark nights that can't fit this many sites in the calendar.
+  sites?: number
 }
+
+// Free sites per night, as the calendar learns them (night -> sites free).
+type FreeMap = Record<string, number>
 
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 const firstOfMonth = (iso: string) => `${iso.slice(0, 7)}-01`
@@ -37,7 +44,7 @@ const monthDays = (first: string) => {
   return days
 }
 
-const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Props) => {
+const DateRangePicker = ({ arrive, depart, today, latest, onChange, error, status, sites }: Props) => {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState('')
   // Tapping a month's name swaps the days for a month and year chooser.
@@ -47,6 +54,28 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
   const pickingDepart = !!arrive && !depart
   // The day that should get keyboard focus once it's on screen.
   const [focusDay, setFocusDay] = useState('')
+  // Live availability for the months shown (instant booking only), fetched once per month.
+  const [free, setFree] = useState<FreeMap>({})
+  const fetched = useRef(new Set<string>())
+
+  useEffect(() => {
+    if (!open || !view || !sites) return
+    const controllers: AbortController[] = []
+    for (const first of [view, addMonths(view, 1)]) {
+      if (fetched.current.has(first)) continue
+      fetched.current.add(first)
+      const controller = new AbortController()
+      controllers.push(controller)
+      fetch(`/api/availability?arrive=${first}&depart=${addMonths(first, 1)}`, { signal: controller.signal })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((d: { nights: { night: string; sitesFree: number }[] }) =>
+          setFree((f) => ({ ...f, ...Object.fromEntries(d.nights.map((n) => [n.night, n.sitesFree])) })),
+        )
+        // Try that month again next time it's shown.
+        .catch(() => fetched.current.delete(first))
+    }
+    return () => controllers.forEach((c) => c.abort())
+  }, [open, view, sites])
 
   // Close on a tap outside or Escape.
   useEffect(() => {
@@ -105,8 +134,14 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
 
   // A day can start a stay if it's bookable; it can end one if it's after the
   // arrival and the stay is no longer than site.maxNights.
-  const canArrive = (d: string) => (!today || d >= today) && (!latest || d <= latest)
-  const canDepart = (d: string) => d > arrive && nightsBetween(arrive, d) <= site.maxNights
+  // A night is too full when fewer sites are free than the guest wants.
+  const tooFull = (d: string) => !!sites && d in free && free[d] < sites
+  const canArrive = (d: string) => (!today || d >= today) && (!latest || d <= latest) && !tooFull(d)
+  const nightsFree = (from: string, to: string) => {
+    for (let d = from; d < to; d = addDays(d, 1)) if (tooFull(d)) return false
+    return true
+  }
+  const canDepart = (d: string) => d > arrive && nightsBetween(arrive, d) <= site.maxNights && nightsFree(arrive, d)
   const enabled = (d: string) => (pickingDepart ? canDepart(d) || canArrive(d) : canArrive(d))
 
   const pick = (d: string) => {
@@ -160,6 +195,10 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
         </span>
       </button>
       {error && <span className="bk-field-error bk-dates-error" id="bk-dates-error" role="alert">{error}</span>}
+      {/* Always in the page so screen readers hear each change. */}
+      <span className={`bk-dates-status${status?.busy ? ' is-busy' : ''}`} role="status">
+        {!error && status ? status.text : ''}
+      </span>
 
       {open && view && (
         <div className="bk-cal" role="dialog" aria-label={bookPage.datesLabel}>
@@ -220,7 +259,8 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
                       const isStart = d === arrive
                       const isEnd = d === depart
                       const between = !!arrive && !!depart && d > arrive && d < depart
-                      const cls = ['bk-cal-day', isStart && 'is-start', isEnd && 'is-end', between && 'is-between', d === today && 'is-today']
+                      const full = tooFull(d) && (!today || d >= today)
+                      const cls = ['bk-cal-day', isStart && 'is-start', isEnd && 'is-end', between && 'is-between', d === today && 'is-today', full && 'is-full']
                         .filter(Boolean)
                         .join(' ')
                       return (
@@ -230,7 +270,7 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
                           className={cls}
                           disabled={!enabled(d)}
                           aria-pressed={isStart || isEnd}
-                          aria-label={longDay(d)}
+                          aria-label={full ? `${longDay(d)}, full` : longDay(d)}
                           data-day={d}
                           onKeyDown={(e) => onDayKey(e, d)}
                           onClick={() => pick(d)}
@@ -244,6 +284,9 @@ const DateRangePicker = ({ arrive, depart, today, latest, onChange, error }: Pro
               ))}
             </div>
             </>
+          )}
+          {!choosing && months.some((m) => monthDays(m).some((d) => !!d && tooFull(d) && (!today || d >= today))) && (
+            <p className="bk-cal-full-hint">{bookPage.fullNightsHint}</p>
           )}
           <div className="bk-cal-foot">
             <button type="button" className="bk-cal-clear" disabled={!arrive} onClick={() => onChange('', '')}>

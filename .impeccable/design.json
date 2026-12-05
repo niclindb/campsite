@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T03:01:03.705Z",
+  "title": "Design System: Northern Oasis Camping",
+  "extensions": {
+    "colorMeta": {
+      "campfire-rust": {
+        "role": "primary",
+        "displayName": "Campfire Rust",
+        "canonical": "#be3400",
+        "tonalRamp": [
+          "#300d00",
+          "#551700",
+          "#7c2200",
+          "#a22c00",
+          "#be3400",
+          "#d2714d",
+          "#e2a48c",
+          "#f2d6cc"
+        ]
+      },
+      "rust-deep": {
+        "role": "primary",
+        "displayName": "Deep Rust",
+        "canonical": "#9c2b00",
+        "tonalRamp": [
+          "#270b00",
+          "#461300",
+          "#651c00",
+          "#852500",
+          "#9c2b00",
+          "#ba6b4d",
+          "#d2a08c",
+          "#ebd5cc"
+        ]
+      },
+      "night-navy": {
+        "role": "secondary",
+        "displayName": "Night Navy",
+        "canonical": "#020d22",
+        "tonalRamp": [
+          "#010309",
+          "#01060f",
+          "#010816",
+          "#020b1d",
+          "#020d22",
+          "#4e5664",
+          "#8d929c",
+          "#cccfd3"
+        ]
+      },
+      "dusk-peach": {
+        "role": "secondary",
+        "displayName": "Dusk Peach",
+        "canonical": "#eabaac",
+        "tonalRamp": [
+          "#3b2f2b",
+          "#69544d",
+          "#987970",
+          "#c79e92",
+          "#eabaac",
+          "#f0cfc5",
+          "#f6e0da",
+          "#fbf1ee"
+        ]
+      },
+      "peach-glow": {
+        "role": "secondary",
+        "displayName": "Peach Glow",
+        "canonical": "#f2c6b8",
+        "tonalRamp": [
+          "#3d322e",
+          "#6d5953",
+          "#9d8178",
+          "#cea89c",
+          "#f2c6b8",
+          "#f6d7cd",
+          "#f9e5df",
+          "#fcf4f1"
+        ]
+      },
+      "forest-teal": {
+        "role": "tertiary",
+        "displayName": "Forest Teal",
+        "canonical": "#015045",
+        "tonalRamp": [
+          "#001411",
+          "#00241f",
+          "#01342d",
+          "#01443b",
+          "#015045",
+          "#4d857d",
+          "#8db0ab",
+          "#ccdcda"
+        ]
+      },
+      "birch-paper": {
+        "role": "neutral",
+        "displayName": "Birch Paper",
+        "canonical": "#fdf8f3",
+        "tonalRamp": [
+          "#3f3e3d",
+          "#72706d",
+          "#a4a19e",
+          "#d7d3cf",
+          "#fdf8f3",
+          "#fefaf7",
+          "#fefcfa",
+          "#fffefd"
+        ]
+      },
+      "trail-sand": {
+        "role": "neutral",
+        "displayName": "Trail Sand",
+        "canonical": "#f3ece2",
+        "tonalRamp": [
+          "#3d3b39",
+          "#6d6a66",
+          "#9e9993",
+          "#cfc9c0",
+          "#f3ece2",
+          "#f7f2eb",
+          "#faf6f2",
+          "#fdfbf9"
+        ]
+      },
+      "topo-tan": {
+        "role": "neutral",
+        "displayName": "Topo Tan",
+        "canonical": "#efe6d6",
+        "tonalRamp": [
+          "#3c3a36",
+          "#6c6760",
+          "#9b968b",
+          "#cbc4b6",
+          "#efe6d6",
+          "#f4eee2",
+          "#f8f4ed",
+          "#fcfaf7"
+        ]
+      },
+      "note-paper": {
+        "role": "neutral",
+        "displayName": "Note Paper",
+        "canonical": "#fffdf8",
+        "tonalRamp": [
+          "#403f3e",
+          "#737270",
+          "#a6a4a1",
+          "#d9d7d3",
+          "#fffdf8",
+          "#fffefa",
+          "#fffefc",
+          "#fffffe"
+        ]
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#131313",
+          "#1b1b1b",
+          "#242424",
+          "#2a2a2a",
+          "#6a6a6a",
+          "#9f9f9f",
+          "#d4d4d4"
+        ]
+      },
+      "stone-gray": {
+        "role": "neutral",
+        "displayName": "Stone Gray",
+        "canonical": "#4a4a4a",
+        "tonalRamp": [
+          "#131313",
+          "#212121",
+          "#303030",
+          "#3f3f3f",
+          "#4a4a4a",
+          "#808080",
+          "#aeaeae",
+          "#dbdbdb"
+        ]
+      },
+      "ember-orange": {
+        "role": "accent",
+        "displayName": "Ember Orange",
+        "canonical": "#e8862a",
+        "tonalRamp": [
+          "#3a220b",
+          "#683c13",
+          "#97571b",
+          "#c57224",
+          "#e8862a",
+          "#efaa6a",
+          "#f5c99f",
+          "#fae7d4"
+        ]
+      },
+      "star-gold": {
+        "role": "accent",
+        "displayName": "Star Gold",
+        "canonical": "#e8a13a",
+        "tonalRamp": [
+          "#3a280f",
+          "#68481a",
+          "#976926",
+          "#c58931",
+          "#e8a13a",
+          "#efbd75",
+          "#f5d5a6",
+          "#faecd8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline over a photo only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-sections and card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "body-lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs and hero subline."
+      },
+      "label": {
+        "displayName": "Eyebrow label",
+        "purpose": "Uppercase eyebrows above section titles."
+      },
+      "script": {
+        "displayName": "Handwritten",
+        "purpose": "Signatures, notes, step numbers. Never body, buttons or nav."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 18px 40px rgba(2, 13, 34, 0.16)",
+        "purpose": "Raised white sheets such as the booking form."
+      },
+      {
+        "name": "glass-on-photo",
+        "value": "0 18px 40px rgba(0, 0, 0, 0.35)",
+        "purpose": "Glass cards over darkened photos."
+      },
+      {
+        "name": "tile",
+        "value": "0 10px 26px rgba(2, 13, 34, 0.09)",
+        "purpose": "Small white step cards."
+      },
+      {
+        "name": "paper-note",
+        "value": "0 16px 30px rgba(2, 13, 34, 0.14)",
+        "purpose": "Taped notes and collage photos."
+      },
+      {
+        "name": "ember-lift",
+        "value": "0 10px 25px rgba(190, 52, 0, 0.3)",
+        "purpose": "Primary button on hover."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(190, 52, 0, 0.15)",
+        "purpose": "Focused form field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hero",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Hero photo settle (1.6s, scale 1.06 to 1) and text rise (0.8s, 18px, staggered 80ms)."
+      },
+      {
+        "name": "button-lift",
+        "value": "all 0.3s ease",
+        "purpose": "Buttons invert and rise 3px on hover."
+      },
+      {
+        "name": "underline-grow",
+        "value": "transform 0.25s ease",
+        "purpose": "Nav underline grows from the left."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "All hero and hover motion switches off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "sm",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Campfire-rust pill for the one main action; inverts to an outline and lifts on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book your stay</a>",
+      "css": ".ds-btn-primary{display:inline-block;min-width:140px;text-align:center;padding:.75rem 1.5rem;border-radius:999px;border:2px solid #be3400;background:#be3400;color:#fdf8f3;font:600 .9rem 'Cabin',sans-serif;text-decoration:none;transition:all .3s ease}.ds-btn-primary:hover{background:transparent;color:#be3400;transform:translateY(-3px);box-shadow:0 10px 25px rgba(190,52,0,.3)}.ds-btn-primary:focus-visible{outline:3px solid #e8862a;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button on Photo",
+      "kind": "button",
+      "refersTo": "button-ghost-on-photo",
+      "description": "Secondary action over a dark photo.",
+      "html": "<div class=\"ds-photo\"><a class=\"ds-btn-ghost\" href=\"#\">See the sites</a></div>",
+      "css": ".ds-photo{background:#020d22;padding:24px}.ds-btn-ghost{display:inline-block;min-width:140px;text-align:center;padding:.75rem 1.5rem;border-radius:999px;border:2px solid #fdf8f3;color:#fdf8f3;font:600 .9rem 'Cabin',sans-serif;text-decoration:none;transition:all .3s ease}.ds-btn-ghost:hover{background:#fdf8f3;color:#020d22;transform:translateY(-3px)}.ds-btn-ghost:focus-visible{outline:3px solid #e8862a;outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Booking and contact form field.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:grid;gap:.35rem;font-family:'Cabin',sans-serif}.ds-field span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#020d22}.ds-field input{height:52px;padding:0 .8rem;border-radius:12px;border:1.5px solid rgba(2,13,34,.18);background:#fff;color:#020d22;font:600 1rem 'Cabin',sans-serif;transition:border-color .2s,box-shadow .2s}.ds-field input:hover{border-color:#be3400}.ds-field input:focus{outline:none;border-color:#be3400;box-shadow:0 0 0 3px rgba(190,52,0,.15)}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky navy header with peach hover underline and the rust booking pill.",
+      "html": "<nav class=\"ds-nav\"><strong>Northern Oasis</strong><ul><li><a href=\"#\" aria-current=\"page\">Sites</a></li><li><a href=\"#\">Gallery</a></li><li><a href=\"#\">Info &amp; FAQ</a></li><li><a class=\"ds-nav-cta\" href=\"#\">Book your stay</a></li></ul></nav>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;align-items:center;height:84px;padding:0 2rem;background:#020d22;color:#fdf8f3;font-family:'Cabin',sans-serif}.ds-nav strong{font-family:'League Spartan',sans-serif;color:#eabaac}.ds-nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;align-items:center}.ds-nav a{position:relative;color:#fdf8f3;text-decoration:none;font-weight:600;font-size:.95rem}.ds-nav a:not(.ds-nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:#eabaac;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}.ds-nav a:not(.ds-nav-cta):hover{color:#eabaac}.ds-nav a:hover::after,.ds-nav a[aria-current=page]::after{transform:scaleX(1)}.ds-nav-cta{background:#be3400;border:2px solid #be3400;padding:.6rem 1.4rem;border-radius:50px;font-size:.9rem}.ds-nav-cta:hover{background:transparent;color:#f2c6b8}.ds-nav a:focus-visible{outline:3px solid #e8862a;outline-offset:3px}"
+    },
+    {
+      "name": "Rental Chip",
+      "kind": "chip",
+      "refersTo": "chip-rental",
+      "description": "Tags a rentable item in the booking form.",
+      "html": "<span class=\"ds-chip\">Rental</span>",
+      "css": ".ds-chip{display:inline-block;padding:.1rem .45rem;border-radius:999px;background:rgba(1,80,69,.1);color:#015045;font:700 .68rem 'Cabin',sans-serif;text-transform:uppercase;letter-spacing:.06em}"
+    },
+    {
+      "name": "Glass Review Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Frosted card over a darkened forest photo.",
+      "html": "<div class=\"ds-glass-bg\"><figure class=\"ds-glass\"><blockquote>Quiet and secluded but minutes to everything.</blockquote><figcaption>Brent C.</figcaption></figure></div>",
+      "css": ".ds-glass-bg{background:linear-gradient(rgba(2,13,34,.78),rgba(2,13,34,.78)),#015045;padding:32px}.ds-glass{margin:0;padding:2.25rem 2rem;border-radius:16px;background:rgba(253,248,243,.11);border:1px solid rgba(253,248,243,.24);backdrop-filter:blur(8px);box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:center}.ds-glass blockquote{margin:0 0 1rem;font:600 1.45rem/1.3 'League Spartan',sans-serif;color:#fff}.ds-glass figcaption{font:600 1.6rem 'Caveat',cursive;color:#f2c6b8}"
+    },
+    {
+      "name": "Raised Sheet",
+      "kind": "card",
+      "refersTo": "card-raised",
+      "description": "White sheet that holds the booking form.",
+      "html": "<div class=\"ds-sheet\"><h3>Your stay</h3><p>Pick your nights and sites.</p></div>",
+      "css": ".ds-sheet{background:#fff;border-radius:18px;padding:2rem 2.25rem;box-shadow:0 18px 40px rgba(2,13,34,.16);font-family:'Cabin',sans-serif;color:#2a2a2a}.ds-sheet h3{margin:0 0 .5rem;font:700 1.35rem 'League Spartan',sans-serif;color:#020d22}"
+    },
+    {
+      "name": "Taped Note",
+      "kind": "custom",
+      "refersTo": "taped-note",
+      "description": "Tilted paper note with peach tape and a dashed ledger; the hosts’ handmade signature.",
+      "html": "<div class=\"ds-note-wrap\"><div class=\"ds-note\"><h3>Before you book</h3><ul><li><span>Check-in</span><b>1:00 PM to 10:00 PM</b></li><li><span>Guests per site</span><b>Up to 3</b></li></ul></div></div>",
+      "css": ".ds-note-wrap{padding:28px;background:#fdf8f3}.ds-note{position:relative;background:#fffdf8;padding:1.6rem 1.75rem 1.1rem;border-radius:6px;transform:rotate(-1.2deg);box-shadow:0 16px 30px rgba(2,13,34,.14);font-family:'Cabin',sans-serif}.ds-note::before{content:'';position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(242,198,184,.85);transform:rotate(2deg)}.ds-note h3{margin:0 0 .5rem;font:600 2rem/1 'Caveat',cursive;color:#be3400}.ds-note ul{list-style:none;margin:0;padding:0}.ds-note li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px dashed rgba(2,13,34,.16);color:#020d22}.ds-note span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Firelight Field Journal",
+    "overview": "The site reads like a camper's journal kept by the fire at dusk: a night-navy sky and dark maple woods, a rust ember for anything you can act on, warm birch-paper pages, and the small handmade marks of real hosts. Those marks are a handwritten Caveat signature, taped notes tilted a degree or two, dashed ledger lines, a topographic-map texture and a postcard stamp. Real photographs of the land do the persuading. The interface frames them and stays out of the way.\n\nDensity is relaxed and generous on the marketing pages: one idea per section, alternating paper, sand and full-bleed photo bands darkened with navy or forest-green overlays. The booking flow and the host dashboard switch to a tidier, card-based rhythm on the same palette, so a guest never feels they left the camp's world to pay.",
+    "keyCharacteristics": [
+      "Night-navy and campfire rust on warm off-white paper; peach is the glow on dark grounds.",
+      "League Spartan headlines, Cabin body, Caveat only for human, handwritten touches.",
+      "Full-bleed real photos with dark overlays and frosted-glass cards laid over them.",
+      "Pill buttons, softly rounded cards, circular icon badges.",
+      "Field-journal details: dashed rules, taped and tilted notes, topo lines, a stamp."
+    ],
+    "rules": [
+      {
+        "name": "The One Ember Rule",
+        "body": "Campfire Rust marks what a camper can do (book, send, follow a link). Don't spend it on decoration, headings or large fills beyond buttons and small stamps.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glow-on-Dark Rule",
+        "body": "On navy, teal or a darkened photo, text is Birch Paper or peach, never rust. Rust on dark is reserved for solid filled buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hand-Signed Rule",
+        "body": "Caveat appears only where a person would actually write by hand: a signature, a note, a number on a card. Never for body copy, buttons or navigation.",
+        "section": "typography"
+      },
+      {
+        "name": "The At-Sign Swap",
+        "body": "Cabin's \"@\" is replaced by the device sans (the `At Sign` face) so email addresses read cleanly. Keep it first in every body font stack.",
+        "section": "typography"
+      },
+      {
+        "name": "The Navy Shadow Rule",
+        "body": "Shadows on light grounds are tinted with Night Navy, never pure black. Pure black shadows belong only to glass over photos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** let real photos of the land carry each major band, darkened with navy or forest-green overlays so text holds 4.5:1.",
+      "**Do** keep one rust action per view where possible, and make it a pill.",
+      "**Do** use peach and Birch Paper for text on dark grounds, and Deep Rust for links on textured or tinted grounds.",
+      "**Do** use dashed hairlines, taped notes and Caveat sparingly, as the hosts' handmade marks.",
+      "**Do** keep the 3 px Ember Orange focus outline and the skip link on every page.",
+      "**Do** wrap hero and decorative motion in `prefers-reduced-motion` so it switches off."
+    ],
+    "donts": [
+      "**Don't** use stock photography or illustrations in place of the camp's own photos.",
+      "**Don't** put rust text on navy, teal or dark photos; it fails contrast.",
+      "**Don't** use pure black shadows on light grounds, or hard, short drop shadows anywhere.",
+      "**Don't** set body copy, buttons or nav in Caveat.",
+      "**Don't** introduce new accent hues; teal stays a ground and a tint, never a button."
+    ]
+  }
+}
