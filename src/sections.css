@@ -1003,7 +1003,7 @@ section[id] {
 .site-footer {
   background: var(--primary-color);
   color: #fdf8f3;
-  padding: 2.5rem 0 1rem;
+  padding: 3rem 0 calc(1.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-grid {
@@ -1048,6 +1048,12 @@ section[id] {
     margin: -12px -4px;
   }
 
+  /* Legal row: no side overlap, so the spaces around the links stay even */
+  .copyright a {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+
   .footer-grid nav { row-gap: 0.5rem; }
 
   .reviews-more .arrow-link,
@@ -1060,9 +1066,21 @@ section[id] {
 .copyright {
   text-align: center;
   font-size: 0.85rem;
+  line-height: 1.8;
   /* Muted text colour instead of opacity, so the credit link stays full strength */
   color: rgba(253, 248, 243, 0.75);
-  margin: 2rem 0 0;
+  /* Same width as the footer content above */
+  max-width: calc(1200px - 4rem);
+  margin: 2.5rem auto 0;
+  padding-top: 1.5rem;
+  /* Thin line separates the legal row from the logo and links above */
+  border-top: 1px solid rgba(253, 248, 243, 0.15);
+}
+
+.copyright .sep {
+  display: inline-block;
+  margin: 0 0.75rem;
+  opacity: 0.6;
 }
 
 .copyright a {
@@ -1075,7 +1093,9 @@ section[id] {
 /* On phones the credit gets its own line, so the footer fits the screen */
 @media (max-width: 600px) {
   .copyright .credit-sep { display: none; }
-  .copyright .credit { display: block; }
+  .copyright .credit { display: block; margin-top: 0.6rem; }
+  .copyright { margin-inline: 1rem; }
+  .copyright .sep { margin: 0 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
