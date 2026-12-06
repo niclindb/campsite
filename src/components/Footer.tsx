@@ -20,9 +20,12 @@ const Footer = () => {
         </nav>
       </div>
       <p className="copyright">
-        © {new Date().getFullYear()} {site.name} · <Link to="/privacy">Privacy</Link> ·{' '}
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span className="sep" aria-hidden="true">·</span>
+        <Link to="/privacy">Privacy</Link>
+        <span className="sep" aria-hidden="true">·</span>
         <Link to="/terms">Terms</Link>
-        <span className="credit-sep"> · </span>
+        <span className="sep credit-sep" aria-hidden="true">·</span>
         <span className="credit">
           Website by <a href="https://niclindb.github.io" target="_blank" rel="noopener">Lindberg Dev</a>
         </span>
